@@ -1,0 +1,135 @@
+ .hero_slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+
+  animation: heroImageFade 1.5s ease both;
+}
+
+@keyframes heroImageFade {
+  from {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+
+
+/* Navigation arrows */
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #D9AF2E;
+  transition: all 0.3s ease;
+}
+
+
+.hero-swiper .swiper-button-next:hover,
+.hero-swiper .swiper-button-prev:hover {
+  background: #1d1d1d;
+  color: #D9AF2E;
+}
+
+/* Arrow size */
+.hero-swiper .swiper-button-next::after,
+.hero-swiper .swiper-button-prev::after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Pagination */
+.hero-swiper .swiper-pagination-bullet {
+  background: white;
+  opacity: 0.7;
+  width: 10px;
+  height: 10px;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background: #D9AF2E;
+  opacity: 1;
+  width: 25px;
+  border-radius: 10px;
+}
+
+/* Services Slider Pagination */
+
+.service-swiper .swiper-pagination-bullet {
+  background: white;
+  opacity: 0.7;
+  width: 10px;
+  height: 10px;
+  transition: all 0.3s ease;
+}
+
+.service-swiper .swiper-pagination-bullet-active {
+  background: #D9AF2E;
+  opacity: 1;
+  width: 25px;
+  border-radius: 10px;
+}
+
+
+/* about hero  */
+
+.about_hero_content {
+  animation: H_popup 1.2s ease-out forwards;
+}
+
+@keyframes H_popup {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* made the css class for the popuo butt latter in i have used the aos animation library 
+for the onscroll pages   */
+/* simple content popup */
+/* 
+.content_popup {
+  animation : C_popup 2s ease-in forwards;
+}
+
+@keyframes C_popup {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} */
+
+
