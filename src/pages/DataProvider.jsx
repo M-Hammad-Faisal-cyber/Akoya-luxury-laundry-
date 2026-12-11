@@ -16,15 +16,15 @@ const DataProvider = ({ children }) => {
 
   const contactInfo = [
     {
-      img : yellow_location ,
+      img: yellow_location,
       text: "West Bay, Doha, Qatar",
     },
     {
-      img : yellow_phone ,
+      img: yellow_phone,
       text: "+974 3368 9993",
     },
     {
-      img :yellow_envelope ,
+      img: yellow_envelope,
       text: "Akoyaluxurylaundry@gmail.com",
     },
   ];
@@ -50,8 +50,79 @@ const DataProvider = ({ children }) => {
     "Sitemap",
   ];
 
-//   i have the four saperate arrays so sending them in the  footer 
-//  i am making them a new object
+  // BOOKING DATA
+
+  const bookingServices = [
+    {
+      id: 1,
+      name: "Washing & Ironing",
+      icon: "👕",
+      description: "Complete washing with ironing",
+    },
+    {
+      id: 2,
+      name: "Washing, Ironing, and Perfume Services",
+      icon: "✨",
+      description: "Complete washing with ironing and perfume services",
+    },
+    {
+      id: 3,
+      name: "Dry Clean",
+      icon: "👔",
+      description: "Professional dry cleaning",
+    },
+  ];
+
+  const garments = {
+    men: [
+      { name: "Thobe", icon: "👔", price: 10 },
+      { name: "Bisht", icon: "🧥", price: 10 },
+      { name: "Men's Suit", icon: "👨‍💼", price: 10 },
+      { name: "Ghutra", icon: "👳", price: 10 },
+      { name: "Shirt", icon: "👕", price: 10 },
+      { name: "Tie", icon: "👔", price: 10 },
+    ],
+    women: [
+      { name: "Abaya", icon: "👩", price: 10 },
+      { name: "Long Dress", icon: "👗", price: 10 },
+      { name: "Short Dress", icon: "👗", price: 10 },
+      { name: "Jalabiya", icon: "👘", price: 10 },
+      { name: "Scarf", icon: "🧣", price: 10 },
+      { name: "Silk Blouse", icon: "👚", price: 10 },
+    ],
+  };
+
+  const packagingOptions = [
+    {
+      id: 1,
+      name: "Plastic Packaging",
+      description: "Standard plastic bag packaging",
+      price: 0,
+      image: "🛍️",
+      colors: [],
+    },
+    {
+      id: 2,
+      name: "Premium Fabric Packaging",
+      description: "Luxury fabric bag packaging",
+      price: 0,
+      image: "🧥",
+      colors: ["Gray Light", "Cream"],
+    },
+    {
+      id: 3,
+      name: "Luxury Gift Box",
+      description: "Elegant gift box packaging",
+      price: 4,
+      image: "🎁",
+      colors: [],
+    },
+  ];
+
+
+
+  //   i have the four saperate arrays so sending them in the  footer 
+  //  i am making them a new object
   const FooterData = {
     services,
     contactInfo,
@@ -59,8 +130,14 @@ const DataProvider = ({ children }) => {
     footerLinks,
   };
 
+  const BookingData = {
+    bookingServices,
+    garments,
+    packagingOptions,
+  }
+
   return (
-    <Data.Provider value={FooterData}>
+    <Data.Provider value={{FooterData , BookingData}}>
       {children}
     </Data.Provider>
   );

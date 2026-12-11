@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState , useContext } from "react";
 import { useTranslation } from "react-i18next";
-
+import Data from './Data';
 // Importing the six booking step components
 import StepOneService from "../components/booking/steps/StepOneService";
 import StepTwoGarments from "../components/booking/steps/StepTwoGarments";
@@ -9,78 +9,21 @@ import StepFourPerfume from "../components/booking/steps/StepFourPerfumes";
 import StepFivePackaging from "../components/booking/steps/StepFivePacking";
 import StepSixCard from "../components/booking/steps/StepSixCard";
 
-// BOOKING DATA
 
-const services = [
-  {
-    id: 1,
-    name: "Washing & Ironing",
-    icon: "👕",
-    description: "Complete washing with ironing",
-  },
-  {
-    id: 2,
-    name: "Washing, Ironing, and Perfume Services",
-    icon: "✨",
-    description: "Complete washing with ironing and perfume services",
-  },
-  {
-    id: 3,
-    name: "Dry Clean",
-    icon: "👔",
-    description: "Professional dry cleaning",
-  },
-];
-
-const garments = {
-  men: [
-    { name: "Thobe", icon: "👔", price: 10 },
-    { name: "Bisht", icon: "🧥", price: 10 },
-    { name: "Men's Suit", icon: "👨‍💼", price: 10 },
-    { name: "Ghutra", icon: "👳", price: 10 },
-    { name: "Shirt", icon: "👕", price: 10 },
-    { name: "Tie", icon: "👔", price: 10 },
-  ],
-  women: [
-    { name: "Abaya", icon: "👩", price: 10 },
-    { name: "Long Dress", icon: "👗", price: 10 },
-    { name: "Short Dress", icon: "👗", price: 10 },
-    { name: "Jalabiya", icon: "👘", price: 10 },
-    { name: "Scarf", icon: "🧣", price: 10 },
-    { name: "Silk Blouse", icon: "👚", price: 10 },
-  ],
-};
-
-const packagingOptions = [
-  {
-    id: 1,
-    name: "Plastic Packaging",
-    description: "Standard plastic bag packaging",
-    price: 0,
-    image: "🛍️",
-    colors: [],
-  },
-  {
-    id: 2,
-    name: "Premium Fabric Packaging",
-    description: "Luxury fabric bag packaging",
-    price: 0,
-    image: "🧥",
-    colors: ["Gray Light", "Cream"],
-  },
-  {
-    id: 3,
-    name: "Luxury Gift Box",
-    description: "Elegant gift box packaging",
-    price: 4,
-    image: "🎁",
-    colors: [],
-  },
-];
 
 // MAIN BOOKING COMPONENT
 
 const Booking = () => {
+  
+
+  // getting the data throught the context api
+  const { BookingData } = useContext(Data);
+
+  const { bookingServices, garments, packagingOptions } = BookingData;
+
+  console.log("CONTEXT:", { BookingData, bookingServices, garments, packagingOptions });
+
+
   const { t } = useTranslation('booking');
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -624,7 +567,7 @@ const Booking = () => {
       case 1:
         return (
           <StepOneService
-            services={services}
+            services={bookingServices}
             bookingData={bookingData}
             updateBooking={updateBooking}
           />

@@ -1,20 +1,28 @@
 
-import React, { useState  , useContext, useTransition } from "react";
+import React, { useState, useContext, useTransition } from "react";
 import Data from "../../pages/Data";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 
 const Footer = () => {
-  const {t} = useTranslation('footer')
+  const { t } = useTranslation('footer')
 
   // reciveing the data and destructuring the data 
+  // const {
+  //   services,
+  //   contactInfo,
+  //   socialLinks,
+  //   footerLinks
+  // } = useContext(Data);
+
+  const { FooterData = {} } = useContext(Data);
   const {
-    services,
-    contactInfo,
-    socialLinks,
-    footerLinks
-  } = useContext(Data);
+    services = [],
+    contactInfo = [],
+    socialLinks = [],
+    footerLinks = [],
+  } = FooterData;
 
   // for saving the email form in the footer 
   const [email, setEmail] = useState("");
@@ -22,12 +30,12 @@ const Footer = () => {
   const handleSubscribe = (e) => {
     e.preventDefault();
 
-    localStorage.setItem("Subscribed email" , JSON.stringify(email) ) ;
+    localStorage.setItem("Subscribed email", JSON.stringify(email));
 
     let result = localStorage.getItem("Subscribed email")
 
     console.log(result);
-    
+
     // setting the email to null
     setEmail("");
   };
@@ -36,7 +44,7 @@ const Footer = () => {
     <footer className="bg-[#1c1c1c] text-white">
 
 
-      <div  className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-2 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-2 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:px-8">
 
         <div data-aos="fade-up">
 
@@ -164,7 +172,7 @@ const Footer = () => {
 
           <p>
             © {new Date().getFullYear()} {t("f_copyright")}
-            
+
           </p>
 
           <div className="flex flex-wrap justify-center gap-7">
