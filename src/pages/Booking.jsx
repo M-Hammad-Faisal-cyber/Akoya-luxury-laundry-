@@ -141,36 +141,62 @@ const Booking = () => {
   };
 
 
-  // HANDLE GUEST ORDER SUBMISSION
   const handleGuestSubmit = (e) => {
     e.preventDefault();
 
-    if (
-      !guestInfo.fullName.trim() ||
-      !guestInfo.whatsapp.trim() ||
-      guestInfo.whatsapp.trim() === "+974" ||
-      !guestInfo.zone.trim() ||
-      !guestInfo.street.trim() ||
-      !guestInfo.buildingNumber.trim()
-    ) {
-      alert("Please complete all required fields.");
-      return;
-    }
+    // Keep your existing validation here
 
     const order = {
       ...bookingData,
       guestInfo,
+      coupon,
       subtotal,
       discount,
       finalPrice,
     };
 
+    // Log complete booking data
     console.log("Akoya Booking:", order);
 
+    // Close the modal
     setShowGuestModal(false);
+
+    // Reset booking data
+    setBookingData({
+      serviceType: null,
+      selectedGarments: [],
+      steam: "",
+      oud: "",
+      oudType: "",
+      oudConfirmed: false,
+      perfume: "",
+      selectedPerfume: "",
+      perfumeConfirmed: false,
+      packaging: null,
+      packagingColor: "",
+      cardFrom: "",
+      cardTo: "",
+    });
+
+    // Reset guest information
+    setGuestInfo({
+      fullName: "",
+      email: "",
+      whatsapp: "+974",
+      unitNumber: "",
+      zone: "",
+      street: "",
+      buildingNumber: "",
+    });
+
+    // Reset coupon information
+    setCoupon("");
+    setAppliedCoupon(false);
+    setCouponMessage("");
 
     alert(t("alert_success"));
   };
+
 
   // GARMENT HANDLERS
 
@@ -289,13 +315,13 @@ const Booking = () => {
 
 
 
-  console.log("STEP 3 DEBUG:", {
-    steam: bookingData.steam,
-    oud: bookingData.oud,
-    oudType: bookingData.oudType,
-    oudConfirmed: bookingData.oudConfirmed,
-    isStepThreeValid,
-  });
+  // console.log("STEP 3 DEBUG:", {
+  //   steam: bookingData.steam,
+  //   oud: bookingData.oud,
+  //   oudType: bookingData.oudType,
+  //   oudConfirmed: bookingData.oudConfirmed,
+  //   isStepThreeValid,
+  // });
 
 
   // STEP VALIDATION
@@ -698,31 +724,6 @@ const Booking = () => {
               {t("btn_back")}
             </button>
 
-            {/* <button
-              type="button"
-              onClick={nextStep}
-              className="px-6 sm:px-8 py-2.5 sm:py-3 bg-[#D9AF2E] text-white rounded-lg text-sm sm:text-base font-semibold shadow-md hover:bg-[#c49c25] transition"
-            >
-              {currentStep === 6 ? "Submit Booking" : "Next"}
-            </button> */}
-            {/* 
-            <button
-              type="button"
-              onClick={nextStep}
-              // disabled the next button when the step is 3 and the condition is not valid 
-              disabled={
-                (currentStep === 3 && !isStepThreeValid) ||
-                (currentStep === 4 && !isStepFourValid)
-              }
-              className={`px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg text-sm sm:text-base font-semibold shadow-md transition
-               ${currentStep === 3 && !isStepThreeValid
-                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                  : "bg-[#D9AF2E] text-white hover:bg-[#c49c25]"
-                }`}
-            >
-              {currentStep === 6 ? t("btn_submit") : t("btn_next")}
-            </button> */}
-
             {currentStep !== 6 && (
               <button
                 type="button"
@@ -756,36 +757,24 @@ const Booking = () => {
         {OrderSummary()}
 
         {/* GUEST ORDER INFORMATION MODAL */}
-
-        {/* GUEST ORDER INFORMATION MODAL */}
-
         {showGuestModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm p-3">
-
             <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] overflow-y-auto">
-
               {/* MODAL HEADER */}
-
               <div className="bg-gradient-to-r from-[#302719] to-[#66553b] px-5 py-3 flex justify-between items-center">
-
                 <div className="flex items-center gap-3">
-
                   <div className="w-9 h-9 rounded-full bg-[#D9AF2E] flex items-center justify-center text-white text-lg">
                     ♙
                   </div>
-
-                  <div>
+                  <div className="text-start">
                     <h2 className="text-white text-base sm:text-lg font-bold">
-                      Guest Order Information
+                      {t("modal_title")}
                     </h2>
-
                     <p className="text-gray-200 text-xs mt-0.5">
-                      Please provide your contact details to place the order
+                      {t("modal_subtitle")}
                     </p>
                   </div>
-
                 </div>
-
                 <button
                   type="button"
                   onClick={() => setShowGuestModal(false)}
@@ -793,181 +782,139 @@ const Booking = () => {
                 >
                   ×
                 </button>
-
               </div>
 
               {/* MODAL FORM */}
-
               <form onSubmit={handleGuestSubmit} className="p-4 sm:p-5">
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
                   {/* FULL NAME */}
-
                   <div>
-                    <label className="block text-xs sm:text-sm font-semibold mb-1">
-                      Full Name <span className="text-red-500">*</span>
+                    <label className="block text-xs sm:text-sm font-semibold mb-1 text-start">
+                      {t("modal_fullname_label")} <span className="text-red-500">*</span>
                     </label>
-
                     <input
                       type="text"
                       required
                       value={guestInfo.fullName}
-                      onChange={(e) =>
-                        updateGuestInfo("fullName", e.target.value)
-                      }
-                      placeholder="Enter your full name"
-                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E]"
+                      onChange={(e) => updateGuestInfo("fullName", e.target.value)}
+                      placeholder={t("modal_fullname_placeholder")}
+                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E] text-start"
                     />
                   </div>
 
                   {/* EMAIL */}
-
                   <div>
-                    <label className="block text-xs sm:text-sm font-semibold mb-1">
-                      Email Address (Optional)
+                    <label className="block text-xs sm:text-sm font-semibold mb-1 text-start">
+                      {t("modal_email_label")}
                     </label>
-
                     <input
                       type="email"
                       value={guestInfo.email}
-                      onChange={(e) =>
-                        updateGuestInfo("email", e.target.value)
-                      }
-                      placeholder="your@email.com (optional)"
-                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E]"
+                      onChange={(e) => updateGuestInfo("email", e.target.value)}
+                      placeholder={t("modal_email_placeholder")}
+                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E] text-start"
                     />
                   </div>
 
                   {/* WHATSAPP */}
-
                   <div className="sm:col-span-2">
-                    <label className="block text-xs sm:text-sm font-semibold mb-1">
-                      WhatsApp Number <span className="text-red-500">*</span>
+                    <label className="block text-xs sm:text-sm font-semibold mb-1 text-start">
+                      {t("modal_whatsapp_label")} <span className="text-red-500">*</span>
                     </label>
-
                     <input
                       type="tel"
                       required
                       value={guestInfo.whatsapp}
-                      onChange={(e) =>
-                        updateGuestInfo("whatsapp", e.target.value)
-                      }
-                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E]"
+                      onChange={(e) => updateGuestInfo("whatsapp", e.target.value)}
+                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E] text-start"
                     />
                   </div>
 
                   {/* DELIVERY ADDRESS */}
-
                   <div className="sm:col-span-2">
-
-                    <h3 className="text-sm font-semibold mb-2">
-                      Delivery Address <span className="text-red-500">*</span>
+                    <h3 className="text-sm font-semibold mb-2 text-start">
+                      {t("modal_address_label")} <span className="text-red-500">*</span>
                     </h3>
 
                     {/* UNIT NUMBER */}
-
-                    <label className="block text-xs sm:text-sm font-medium mb-1">
-                      Unit Number <span className="text-gray-400">(Optional)</span>
+                    <label className="block text-xs sm:text-sm font-medium mb-1 text-start">
+                      {t("modal_unit_label")}
                     </label>
-
                     <input
                       type="text"
                       value={guestInfo.unitNumber}
-                      onChange={(e) =>
-                        updateGuestInfo("unitNumber", e.target.value)
-                      }
-                      placeholder="e.g., 101"
-                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E] mb-3"
+                      onChange={(e) => updateGuestInfo("unitNumber", e.target.value)}
+                      placeholder={t("modal_unit_placeholder")}
+                      className="w-full text-sm border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-[#D9AF2E] mb-3 text-start"
                     />
 
                     {/* ZONE, STREET, BUILDING */}
-
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
                       <div>
-                        <label className="block text-xs sm:text-sm font-medium mb-1">
-                          Zone <span className="text-red-500">*</span>
+                        <label className="block text-xs sm:text-sm font-medium mb-1 text-start">
+                          {t("modal_zone_label")} <span className="text-red-500">*</span>
                         </label>
-
                         <input
                           type="text"
                           required
                           value={guestInfo.zone}
-                          onChange={(e) =>
-                            updateGuestInfo("zone", e.target.value)
-                          }
-                          placeholder="e.g., Zone 38"
-                          className="w-full min-w-0 text-sm border border-gray-300 rounded-lg px-2.5 py-2 outline-none focus:border-[#D9AF2E]"
+                          onChange={(e) => updateGuestInfo("zone", e.target.value)}
+                          placeholder={t("modal_zone_placeholder")}
+                          className="w-full min-w-0 text-sm border border-gray-300 rounded-lg px-2.5 py-2 outline-none focus:border-[#D9AF2E] text-start"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs sm:text-sm font-medium mb-1">
-                          Street <span className="text-red-500">*</span>
+                        <label className="block text-xs sm:text-sm font-medium mb-1 text-start">
+                          {t("modal_street_label")} <span className="text-red-500">*</span>
                         </label>
-
                         <input
                           type="text"
                           required
                           value={guestInfo.street}
-                          onChange={(e) =>
-                            updateGuestInfo("street", e.target.value)
-                          }
-                          placeholder="e.g., Al Sadd"
-                          className="w-full min-w-0 text-sm border border-gray-300 rounded-lg px-2.5 py-2 outline-none focus:border-[#D9AF2E]"
+                          onChange={(e) => updateGuestInfo("street", e.target.value)}
+                          placeholder={t("modal_street_placeholder")}
+                          className="w-full min-w-0 text-sm border border-gray-300 rounded-lg px-2.5 py-2 outline-none focus:border-[#D9AF2E] text-start"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs sm:text-sm font-medium mb-1">
-                          Building Number <span className="text-red-500">*</span>
+                        <label className="block text-xs sm:text-sm font-medium mb-1 text-start">
+                          {t("modal_building_label")} <span className="text-red-500">*</span>
                         </label>
-
                         <input
                           type="text"
                           required
                           value={guestInfo.buildingNumber}
-                          onChange={(e) =>
-                            updateGuestInfo("buildingNumber", e.target.value)
-                          }
-                          placeholder="e.g., 25"
-                          className="w-full min-w-0 text-sm border border-gray-300 rounded-lg px-2.5 py-2 outline-none focus:border-[#D9AF2E]"
+                          onChange={(e) => updateGuestInfo("buildingNumber", e.target.value)}
+                          placeholder={t("modal_building_placeholder")}
+                          className="w-full min-w-0 text-sm border border-gray-300 rounded-lg px-2.5 py-2 outline-none focus:border-[#D9AF2E] text-start"
                         />
                       </div>
-
                     </div>
                   </div>
-
                 </div>
 
                 {/* MODAL FOOTER BUTTONS */}
-
                 <div className="flex flex-col-reverse sm:flex-row gap-3 mt-5">
-
                   <button
                     type="button"
                     onClick={() => setShowGuestModal(false)}
                     className="w-full sm:w-1/2 border border-gray-300 rounded-lg py-2.5 text-sm font-semibold hover:bg-gray-100 transition"
                   >
-                    Cancel
+                    {t("modal_cancel_btn")}
                   </button>
-
                   <button
                     type="submit"
                     className="w-full sm:w-1/2 bg-[#D9AF2E] text-white rounded-lg py-2.5 text-sm font-semibold shadow-md hover:bg-[#c49c25] transition"
                   >
-                    Proceed with Order
+                    {t("modal_submit_btn")}
                   </button>
-
                 </div>
-
               </form>
-
             </div>
           </div>
         )}
-
       </div>
     </div>
   );

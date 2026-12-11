@@ -16,6 +16,8 @@ const GarmentSection = ({ title, items, addGarment }) => {
         {items.map((garment) => (
           <div
             key={garment.name}
+            // adding the on click on this div and not only on the plus icon
+            onClick={() => addGarment(garment)}
             className="flex items-center justify-between gap-2 border border-gray-200 rounded-lg px-3 py-3 hover:border-[#D9AF2E] transition"
           >
             <div className="flex items-center gap-2 min-w-0">
@@ -30,7 +32,6 @@ const GarmentSection = ({ title, items, addGarment }) => {
 
             <button
               type="button"
-              onClick={() => addGarment(garment)}
               className="text-xl text-[#D9AF2E] font-bold hover:scale-125 transition px-2 shrink-0"
               aria-label={`Add ${t(garment.name)}`}
             >

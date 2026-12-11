@@ -110,5 +110,27 @@ export default {
     "alert_packaging": "Please select a packaging option.",
     "alert_packaging_color": "Please select a packaging color.",
     "alert_name": "Please enter your name in the From field.",
-    "alert_success": "Your booking information has been submitted successfully!"
+    "alert_success": "Your booking information has been submitted successfully!" ,
+
+
+    // Guest Modal
+    "modal_title": "Guest Order Information",
+    "modal_subtitle": "Please provide your contact details to place the order",
+    "modal_fullname_label": "Full Name",
+    "modal_fullname_placeholder": "Enter your full name",
+    "modal_email_label": "Email Address (Optional)",
+    "modal_email_placeholder": "your@email.com (optional)",
+    "modal_whatsapp_label": "WhatsApp Number",
+    "modal_address_label": "Delivery Address",
+    "modal_unit_label": "Unit Number (Optional)",
+    "modal_unit_placeholder": "e.g., 101",
+    "modal_zone_label": "Zone",
+    "modal_zone_placeholder": "e.g., Zone 38",
+    "modal_street_label": "Street",
+    "modal_street_placeholder": "e.g., Al Sadd",
+    "modal_building_label": "Building Number",
+    "modal_building_placeholder": "e.g., 25",
+    "modal_cancel_btn": "Cancel",
+    "modal_submit_btn": "Proceed with Order",
+    "alert_required_fields": "Please complete all required fields.",
 };

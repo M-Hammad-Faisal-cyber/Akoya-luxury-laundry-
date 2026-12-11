@@ -111,5 +111,26 @@ export default {
     "alert_packaging": "يرجى اختيار خيار التغليف.",
     "alert_packaging_color": "يرجى اختيار لون التغليف.",
     "alert_name": "يرجى إدخال اسمك في حقل (من).",
-    "alert_success": "تم إرسال معلومات الحجز بنجاح!"
+    "alert_success": "تم إرسال معلومات الحجز بنجاح!",
+
+    // Guest Modal
+    "modal_title": "معلومات طلب الزائر",
+    "modal_subtitle": "يرجى تقديم تفاصيل الاتصال الخاصة بك لتقديم الطلب",
+    "modal_fullname_label": "الاسم الكامل",
+    "modal_fullname_placeholder": "أدخل اسمك الكامل",
+    "modal_email_label": "البريد الإلكتروني (اختياري)",
+    "modal_email_placeholder": "your@email.com (اختياري)",
+    "modal_whatsapp_label": "رقم الواتساب",
+    "modal_address_label": "عنوان التوصيل",
+    "modal_unit_label": "رقم الوحدة (اختياري)",
+    "modal_unit_placeholder": "مثال: 101",
+    "modal_zone_label": "المنطقة",
+    "modal_zone_placeholder": "مثال: منطقة 38",
+    "modal_street_label": "الشارع",
+    "modal_street_placeholder": "مثال: السد",
+    "modal_building_label": "رقم المبنى",
+    "modal_building_placeholder": "مثال: 25",
+    "modal_cancel_btn": "إلغاء",
+    "modal_submit_btn": "متابعة الطلب",
+    "alert_required_fields": "يرجى إكمال جميع الحقول المطلوبة.",
 };
